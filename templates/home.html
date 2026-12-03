@@ -25,7 +25,9 @@
   <i onclick="w3_open()" class="fa fa-bars w3-xlarge w3-button w3-theme"></i> 
   <div class="w3-center">
   
-  <h1 class="w3-xxxlarge w3-animate-bottom">Introduction to Software Development</h1>
+<h1 id="heading" class="w3-xxxlarge w3-animate-bottom">
+  Introduction to Software Development
+</h1>
      
     
   </div>
@@ -168,6 +170,55 @@ function move() {
   }
 }
 </script>
+<script>
+const heading = document.getElementById("heading");
 
+const languages = [
+    "Introduction to Software Development",
+    "软件开发导论"
+];
+
+let index = 0;
+
+function snakeTransition() {
+    index = (index + 1) % languages.length;
+    heading.textContent = "";
+
+    [...languages[index]].forEach((letter, i) => {
+        const span = document.createElement("span");
+
+        span.textContent = letter === " " ? "\u00A0" : letter;
+        span.style.display = "inline-block";
+
+        heading.appendChild(span);
+
+        span.animate([
+            {
+                opacity: 0,
+                transform: "translateY(30px) rotate(-25deg)"
+            },
+            {
+                opacity: 1,
+                transform: "translateY(-15px) rotate(15deg)",
+                color: "#00ff88",
+                textShadow: "0 0 20px #00ff88"
+            },
+            {
+                opacity: 1,
+                transform: "translateY(0) rotate(0)"
+            }
+        ], {
+            duration: 900,
+            delay: i * 45,
+            easing: "ease-in-out",
+            fill: "backwards"
+        });
+    });
+
+    heading.lang = index === 1 ? "zh-CN" : "en";
+}
+
+setInterval(snakeTransition, 5000);
+</script>
 </body>
 </html>
